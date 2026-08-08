@@ -1,0 +1,30 @@
+* {
+    font-family: "Arial", "sans-serif";
+}
+label,p,h1,h2,h3,h4,h5,h6,span{
+    color: #BABABA;
+}
+.div-button {
+    display: flex;
+    place-items: center;
+    place-content: center;
+}
+.div-button, .setting-input {
+    background-color: #2B2D30;
+    color: #BABABA;
+    transition: all 0.2s ease;
+    border: #0099FF solid 1px;
+}
+.div-button:hover, .setting-input:hover{
+    box-shadow: 0 0 0 1px #0099FF;
+}
+.div-button:focus-visible, .setting-input:focus-visible {
+    box-shadow: 0 0 0 1px #0099FF;
+}
+.div-button:disabled, .setting-input:disabled {
+    border: #BABABA dashed 1px;
+    color: #888888;
+}
+.div-button:disabled:hover, .setting-input:disabled:hover {
+    box-shadow: none;
+}
