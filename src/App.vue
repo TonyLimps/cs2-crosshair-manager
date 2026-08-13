@@ -2,6 +2,17 @@
 import CrosshairsList from "@/components/CrosshairsList.vue";
 import CrosshairSettings from "@/components/CrosshairSettings.vue";
 import Operation from "@/components/Operation.vue";
+import {onMounted} from "vue";
+import {invoke} from "@tauri-apps/api/core";
+import {GamePath} from "@/scripts/model/GamePath.ts"
+import {AppContext} from "@/scripts/AppContext.ts";
+
+onMounted(() => {
+    invoke<GamePath>('get_cs2_path').then((path) => {
+        console.log(path);
+        AppContext.gamePath.value = path;
+    });
+});
 </script>
 
 <template>
@@ -10,12 +21,12 @@ import Operation from "@/components/Operation.vue";
             <div id="list">
                 <CrosshairsList/>
             </div>
-            <div id="operation">
-                <Operation/>
+            <div id="settings">
+                <CrosshairSettings/>
             </div>
         </div>
-        <div id="settings">
-            <CrosshairSettings/>
+        <div id="operation">
+            <Operation/>
         </div>
     </div>
 </template>
@@ -27,21 +38,19 @@ import Operation from "@/components/Operation.vue";
 <style scoped>
 #root {
     display: flex;
-    flex-direction: row;
-    padding: 0 100px;
+    flex-direction: column;
+    padding: 5px;
 }
 #config {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: space-between;
-    width: 300px;
-    padding: 5px;
 }
 #list {
-    flex:1;
+    width: 300px;
 }
 #settings {
-    flex: 1;
+    flex:1;
     padding: 5px 0;
 }
 
