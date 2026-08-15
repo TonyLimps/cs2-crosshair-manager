@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "cs2-crosshair-manager",
-  "version": "0.2.1-SNAPSHOT",
+  "version": "0.2.2-SNAPSHOT",
   "identifier": "org.tonylimps.cs2crosshairmanager",
   "build": {
     "beforeDevCommand": "npm run dev",
