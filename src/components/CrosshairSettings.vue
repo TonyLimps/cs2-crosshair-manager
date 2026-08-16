@@ -3,9 +3,9 @@ import {ref, watch, computed} from "vue";
 import {AppContext} from "@/scripts/AppContext.ts";
 import {encodeCrosshair, decodeCrosshairShareCode} from "@/scripts/Util.ts";
 
-const selectedCrosshairId = computed(() => AppContext.selectedCrosshairItemId);
+const selectedCrosshairId = AppContext.selectedCrosshairItemId;
 watch(selectedCrosshairId, () => updateCrosshairCode());
-const selectedCrosshairItem = computed(() => AppContext.data.getCrosshairItemById(AppContext.selectedCrosshairItemId));
+const selectedCrosshairItem = computed(() => AppContext.data.getCrosshairItemById(AppContext.selectedCrosshairItemId.value));
 const selectedCrosshairCode = ref(encodeCrosshair(selectedCrosshairItem.value.crosshair));
 
 const dynamicSettingsDisplay = computed(() => {

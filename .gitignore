@@ -9,10 +9,13 @@ lerna-debug.log*
 
 node_modules
 .DS_Store
+archive
 dist
 dist-ssr
 coverage
 *.local
+/src-tauri/target/
+/src-tauri/gen/
 
 # Editor directories and files
 /.vscode/

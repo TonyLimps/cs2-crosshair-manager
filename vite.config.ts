@@ -10,6 +10,10 @@ export default defineConfig({
         vue(),
         vueDevTools(),
     ],
+    server: {
+        host: 'localhost',
+        port: 1420
+    },
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -15,7 +15,7 @@ function setInputRef( id:number, ref: HTMLInputElement | null ) {
     crosshairNameInputs.value.set(id, ref!);
 }
 function onCrosshairItemClick(id: number) {
-    AppContext.selectedCrosshairItemId = id;
+    AppContext.selectedCrosshairItemId.value = id;
 }
 async function onCrosshairItemDoubleClick(id: number) {
     editingItemId.value = id;
@@ -39,7 +39,7 @@ AppContext.data.createCrosshair(DEFAULT_CROSSHAIR_NAME);
         v-for="item in crosshairItems"
         @click="onCrosshairItemClick(item.id)"
         @dblclick="onCrosshairItemDoubleClick(item.id)"
-        :data-selected="item.id === AppContext.selectedCrosshairItemId">
+        :data-selected="item.id === AppContext.selectedCrosshairItemId.value">
         <span class="crosshair-item-content" v-if="item.id !== editingItemId">{{ item.name }}</span>
         <input class="crosshair-item-content-input"
             v-else

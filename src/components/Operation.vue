@@ -1,7 +1,18 @@
 <script setup lang="ts">
-import {ref, useTemplateRef, nextTick} from "vue";
+import {ref, useTemplateRef, nextTick, computed} from "vue";
 import {generateConfigCode} from "@/scripts/Util.ts";
 import {AppContext} from "@/scripts/AppContext.ts";
+import {GamePathState} from "@/scripts/model/GamePath.ts";
+import {invoke} from "@tauri-apps/api/core";
+
+const gamePathColorMap: Record<GamePathState, string> = {
+    [GamePathState.Finding]: "#0099FF",
+    [GamePathState.Found]: "#6AAB73",
+    [GamePathState.NotFound]: "#D64D5B"
+};
+
+const gamePath = AppContext.gamePath;
+const gamePathColor = computed(() => gamePathColorMap[AppContext.gamePath.value.state]);
 
 const bindKey = ref("");
 const bindKeyInput = useTemplateRef<HTMLInputElement>("bind-key-input");
@@ -111,20 +122,19 @@ function onBindKeyInputKeyDown(event: KeyboardEvent) {
     bindKey.value = keyName;
     bindKeyInput.value!.blur();
 }
-function generateCfgFile() {
+async function installToGame() {
     if (bindKey.value === "") {
         alert("请绑定切换准星的按键");
         return;
     }
-    const code = generateConfigCode(AppContext.data.getAllCrosshairItems(), bindKey.value);
-    const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'crosshairs.cfg';
-    document.body.appendChild(link);
-    link.click();
-    URL.revokeObjectURL(link.href);
-    link.remove();
+    const cfgScript = generateConfigCode(AppContext.data.getAllCrosshairItems(), bindKey.value);
+    const result = await invoke<boolean>('install_to_game',{gamePath: AppContext.gamePath.value.path, cfgScript: cfgScript});
+    alert(result);
+}
+
+async function uninstall() {
+    const result = await invoke<boolean>('uninstall',{gamePath: AppContext.gamePath.value.path});
+    alert(result);
 }
 
 </script>
@@ -132,10 +142,15 @@ function generateCfgFile() {
 <template>
     <div id="operation">
         <div id="bind-key">
-            <label>绑定切换准星按键：</label>
+            <label>切换准星按键：</label>
             <input id="bind-key-input" class="setting-input" ref="bind-key-input" :value="bindKey" @keydown="onBindKeyInputKeyDown" placeholder="选中并按键" readonly>
         </div>
-        <div id="generate-config" class="div-button" @click="generateCfgFile">生成CFG代码</div>
+        <div id="game-path-wrapper">
+            <span>CS2游戏路径：<span id="game-path" :style="'color:'+gamePathColor">{{gamePath.path}}</span></span>
+
+        </div>
+        <div id="install" class="div-button" @click="installToGame">安装到游戏</div>
+        <div id="uninstall" class="div-button" @click="uninstall">卸载</div>
     </div>
 </template>
 
@@ -147,19 +162,23 @@ function generateCfgFile() {
     flex-direction: column;
     place-items: stretch;
     place-content: stretch;
+    width: 300px;
+}
+#operation > div {
+    margin: 2px;
 }
 #bind-key {
     display:flex;
     flex-direction: row;
-    margin: 2px 2px;
 }
 #bind-key-input {
-    flex:1;
     text-align: center;
-    width: 100px;
+    flex: 1;
 }
-#generate-config {
-    margin: 2px 2px;
+#game-path-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 }
 
 #operation {
