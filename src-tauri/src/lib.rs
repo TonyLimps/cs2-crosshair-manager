@@ -57,6 +57,9 @@ const START: &str = "// cs2-crosshair-manager start";
 const END: &str = "// cs2-crosshair-manager end";
 fn _install(game_path:&str, cfg_script:&str) -> std::io::Result<()> {
     let autoexec_path = format!("{}\\game\\csgo\\cfg\\autoexec.cfg", game_path);
+    if !Path::new(&autoexec_path).exists() {
+        std::fs::File::create(&autoexec_path)?;
+    }
     let origin = std::fs::read_to_string(&autoexec_path)?;
 
     let mut block = false;
