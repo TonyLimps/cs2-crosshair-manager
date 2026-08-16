@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "demo"
+        "title": "CS2 Crosshair Manager"
       }
     ],
     "security": {
@@ -21,7 +21,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": ["app"],
     "icon": [
       "../public/favicon.ico"
     ]
