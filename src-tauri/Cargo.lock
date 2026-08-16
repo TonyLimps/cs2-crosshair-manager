@@ -579,7 +579,7 @@ dependencies = [
 
 [[package]]
 name = "cs2-crosshair-manager"
-version = "0.2.2-SNAPSHOT"
+version = "0.2.3-SNAPSHOT"
 dependencies = [
  "serde",
  "serde_json",

@@ -45,7 +45,7 @@ fn get_cs2_path() -> GamePath {
                 return if path.exists() {
                     GamePath { path: path_str, state: GamePathState::Found }
                 } else {
-                    GamePath { path: not_found_path, state: GamePathState::NotFound }
+                    continue;
                 }
             }
         }
