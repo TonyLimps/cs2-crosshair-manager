@@ -45,6 +45,7 @@ AppContext.data.createCrosshair(DEFAULT_CROSSHAIR_NAME);
             v-else
             v-model="item.name"
             :ref="(element) => setInputRef(item.id, element as HTMLInputElement)"
+            maxlength="31"
             @blur="exitEdit"/>
     </div>
     <div id="create-crosshair" class="div-button" @click="onCreateCrosshairButtonClick">+</div>

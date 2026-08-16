@@ -108,11 +108,11 @@ export function encodeCrosshair(crosshair: Crosshair): string {
 
 export function generateConfigCode(crosshairs: CrosshairItem[], key: string): string {
     const lines: string[] = [];
+
     crosshairs.forEach(item => {
-        const name = item.name;
-        const id = item.id;
+        const identifier = item.name+item.id.toString();
         const crosshair = item.crosshair;
-        lines.push(`alias "_${name+id}" "${generateConfigCodeLine(crosshair)}"`);
+        lines.push(generateCrosshairConfigCode(crosshair, identifier));
     });
     const length = crosshairs.length;
     for(let i = 0; i < length - 1; i++){
@@ -123,6 +123,10 @@ export function generateConfigCode(crosshairs: CrosshairItem[], key: string): st
     return lines.join("\n");
 }
 
-export function generateConfigCodeLine(crosshair: Crosshair) {
-    return `cl_crosshairstyle ${crosshair.style};cl_crosshairdot ${crosshair.centerDotEnabled};cl_crosshairsize ${crosshair.length};cl_crosshairthickness ${crosshair.thickness};cl_crosshairgap ${crosshair.gap};cl_crosshair_drawoutline ${crosshair.outlineEnabled};cl_crosshair_outlinethickness ${crosshair.outline};cl_crosshaircolor ${crosshair.color};cl_crosshaircolor_r ${crosshair.red};cl_crosshaircolor_g ${crosshair.green};cl_crosshaircolor_b ${crosshair.blue};cl_crosshairusealpha ${crosshair.alphaEnabled};cl_crosshairalpha ${crosshair.alpha};cl_crosshair_t ${crosshair.tStyleEnabled};cl_crosshair_dynamic_splitdist ${crosshair.splitDistance};cl_crosshair_dynamic_splitalpha_innermod ${crosshair.innerSplitAlpha};cl_crosshair_dynamic_splitalpha_outermod ${crosshair.outerSplitAlpha};cl_crosshair_dynamic_maxdist_splitratio ${crosshair.splitSizeRatio};`
+export function generateCrosshairConfigCode(crosshair: Crosshair, identifier: string): string {
+    return `alias "${identifier}_shape" "cl_crosshairstyle ${crosshair.style};cl_crosshairdot ${crosshair.centerDotEnabled};cl_crosshairsize ${crosshair.length};cl_crosshairthickness ${crosshair.thickness};cl_crosshairgap ${crosshair.gap};cl_crosshair_drawoutline ${crosshair.outlineEnabled};cl_crosshair_outlinethickness ${crosshair.outline};cl_crosshair_t ${crosshair.tStyleEnabled};"\n`+
+    `alias "${identifier}_color" "cl_crosshaircolor ${crosshair.color};cl_crosshaircolor_r ${crosshair.red};cl_crosshaircolor_g ${crosshair.green};cl_crosshaircolor_b ${crosshair.blue};cl_crosshairusealpha ${crosshair.alphaEnabled};cl_crosshairalpha ${crosshair.alpha};"\n`+
+    `alias "${identifier}_dynamic" "cl_crosshair_dynamic_splitdist ${crosshair.splitDistance};cl_crosshair_dynamic_splitalpha_innermod ${crosshair.innerSplitAlpha};cl_crosshair_dynamic_splitalpha_outermod ${crosshair.outerSplitAlpha};cl_crosshair_dynamic_maxdist_splitratio ${crosshair.splitSizeRatio};"\n`+
+    `alias "_${identifier}" "${identifier}_shape;${identifier}_color;${identifier}_dynamic"\n`;
+
 }
