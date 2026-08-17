@@ -28,15 +28,16 @@ export class DataService {
         return item!;
     }
 
-    public getCrosshairItemByName(name: string): CrosshairItem {
-        const item = this.crosshairItems.find(i => i.name === name);
-        if(!item){
-            throw new Error(`准星名称不存在: ${name}`);
-        }
-        return item!;
-    }
-
     public getAllCrosshairItems(): CrosshairItem[] {
         return this.crosshairItems;
+    }
+
+    public deleteCrosshairItem(id: number) {
+        if (this.latestId === 0) {
+            throw new Error("不能删除全部准星");
+        }
+        this.crosshairItems.splice(id, 1);
+        this.crosshairItems.slice(id).forEach(item => item.id--);
+        this.latestId--;
     }
 }

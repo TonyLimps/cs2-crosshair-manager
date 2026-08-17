@@ -1,6 +1,6 @@
 [package]
 name = "cs2-crosshair-manager"
-version = "0.2.4-SNAPSHOT"
+version = "0.3.0-SNAPSHOT"
 description = "A Tauri App"
 authors = ["Tony Limps"]
 edition = "2021"
